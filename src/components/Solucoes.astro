@@ -8,6 +8,7 @@ interface Card {
   alt: string;
   width: number;
   height: number;
+  badge?: string;
   description: string;
   bullets: string[];
   label: string;
@@ -28,7 +29,7 @@ const cards: Card[] = [
       "Estrutura dimensionada conforme normas técnicas",
       "Vedação precisa contra infiltrações",
     ],
-    label: "Cotar cobertura fixa",
+    label: "Orçamento de Cobertura Fixa",
     href: wa(
       "Olá, Bruno! Gostaria de um orçamento para Cobertura Fixa em Policarbonato.",
     ),
@@ -37,8 +38,8 @@ const cards: Card[] = [
     title: "Cobertura Retrátil em Policarbonato",
     image: "/images/otimizadas/cobertura-retratil.webp",
     alt: "Cobertura retrátil em policarbonato sobre área externa residencial",
-    width: 380,
-    height: 285,
+    width: 900,
+    height: 675,
     description:
       "Controle total de ventilação e luminosidade em áreas gourmet, varandas e pátios internos. Abra nos dias agradáveis e feche com segurança quando o tempo mudar.",
     bullets: [
@@ -46,15 +47,15 @@ const cards: Card[] = [
       "Permite ventilação natural e conforto térmico",
       "Acabamento arquitetônico discreto",
     ],
-    label: "Cotar cobertura retrátil",
+    label: "Orçamento de Cobertura Retrátil",
     href: wa(
       "Olá, Bruno! Gostaria de um orçamento para Cobertura Retrátil em Policarbonato.",
     ),
   },
   {
-    title: "Toldo Retrátil",
+    title: "Toldo Cortina Retrátil",
     image: "/images/otimizadas/toldo-retratil.webp",
-    alt: "Toldo retrátil bege com visor transparente instalado pela Fischer Coberturas",
+    alt: "Toldo cortina retrátil bege com visor transparente instalado pela Fischer Coberturas",
     width: 900,
     height: 675,
     description:
@@ -64,8 +65,29 @@ const cards: Card[] = [
       "Recolhimento prático e estrutura resistente",
       "Projeto sob medida para residências e lojas",
     ],
-    label: "Cotar toldo retrátil",
-    href: wa("Olá, Bruno! Gostaria de um orçamento para Toldo Retrátil."),
+    label: "Orçamento de Toldo Cortina",
+    href: wa(
+      "Olá, Bruno! Gostaria de um orçamento para Toldo Cortina Retrátil.",
+    ),
+  },
+  {
+    title: "Toldo Retrátil Articulado",
+    image: "/images/otimizadas/toldo-articulado.webp",
+    alt: "Toldo retrátil articulado instalado em sacada com céu azul",
+    width: 900,
+    height: 675,
+    badge: "Mais procurado no verão",
+    description:
+      "Sombra e conforto térmico para varandas, áreas gourmet, terraços e fachadas. Braços articulados recolhem a lona sem ocupar espaço no piso.",
+    bullets: [
+      "Opção com fabricação importada (espanhola) de altíssimo padrão",
+      "Valor competitivo, próximo aos modelos nacionais comuns",
+      "Recolhimento prático e estrutura de alta durabilidade",
+    ],
+    label: "Orçamento de Toldo Articulado",
+    href: wa(
+      "Olá, Bruno! Gostaria de um orçamento para Toldo Retrátil Articulado.",
+    ),
   },
 ];
 ---
@@ -92,7 +114,7 @@ const cards: Card[] = [
       </p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-4">
       {
         cards.map((card) => (
           <article class="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow duration-300 hover:shadow-[0_30px_70px_-50px_rgba(15,23,42,0.4)]">
@@ -106,6 +128,11 @@ const cards: Card[] = [
                 decoding="async"
                 class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
               />
+              {card.badge && (
+                <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm backdrop-blur">
+                  {card.badge}
+                </span>
+              )}
             </div>
 
             <div class="flex flex-1 flex-col p-6 sm:p-7">

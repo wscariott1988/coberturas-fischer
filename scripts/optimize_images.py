@@ -70,12 +70,25 @@ save(img, "hero-cobertura.webp", 1400)
 img = crop_ratio(load("foto (3).jpeg"), 4 / 3)
 save(img, "cobertura-fixa.webp", 900)
 
-# cobertura-retratil: remove 12% da base, 4:3, largura máx. 900
-img = load("foto (5).jpeg")
+# cobertura-retratil: nova foto real, remove 15% da base (escada/paletes),
+# 4:3, largura máx. 900
+img = load("cobertura-retratil-nova.jpeg")
 w, h = img.size
-img = img.crop((0, 0, w, int(h * 0.88)))
+img = img.crop((0, 0, w, int(h * 0.85)))
 img = crop_ratio(img, 4 / 3)
 save(img, "cobertura-retratil.webp", 900)
+
+# toldo-articulado: foto da sacada, padroniza 4:3, largura máx. 900
+img = crop_ratio(load("toldo-articulado.jpeg"), 4 / 3)
+save(img, "toldo-articulado.webp", 900)
+
+# projeto-toldo-pergolado: remove 12% da base (data 2022/12/27) e 6% da
+# esquerda (objeto escuro), centraliza no toldo, 4:3, largura máx. 900
+img = load("projeto-toldo-pergolado.jpeg")
+w, h = img.size
+img = img.crop((round(w * 0.06), 0, w, int(h * 0.88)))
+img = crop_ratio(img, 4 / 3)
+save(img, "projeto-toldo-pergolado.webp", 900)
 
 # projeto-garagem: corta 18% da esquerda, largura máx. 1000
 img = load("foto (1).jpeg")
