@@ -1,0 +1,200 @@
+---
+const wa = (mensagem: string) =>
+  `https://wa.me/555197714862?text=${encodeURIComponent(mensagem)}`;
+
+interface Card {
+  title: string;
+  image: string | null;
+  alt: string;
+  width: number;
+  height: number;
+  description: string;
+  bullets: string[];
+  label: string;
+  href: string;
+}
+
+const cards: Card[] = [
+  {
+    title: "Cobertura Fixa em Policarbonato",
+    image: "/images/otimizadas/cobertura-fixa.webp",
+    alt: "Cobertura fixa em policarbonato com estrutura metálica instalada pela Fischer Coberturas",
+    width: 900,
+    height: 675,
+    description:
+      "Ideal para garagens, corredores laterais, entradas e áreas de serviço. Protege contra chuva e raios UV mantendo a entrada de luz natural e o visual leve da fachada.",
+    bullets: [
+      "Policarbonato alveolar ou compacto de alta resistência",
+      "Estrutura dimensionada conforme normas técnicas",
+      "Vedação precisa contra infiltrações",
+    ],
+    label: "Cotar cobertura fixa",
+    href: wa(
+      "Olá, Bruno! Gostaria de um orçamento para Cobertura Fixa em Policarbonato.",
+    ),
+  },
+  {
+    title: "Cobertura Retrátil em Policarbonato",
+    image: "/images/otimizadas/cobertura-retratil.webp",
+    alt: "Cobertura retrátil em policarbonato sobre área externa residencial",
+    width: 380,
+    height: 285,
+    description:
+      "Controle total de ventilação e luminosidade em áreas gourmet, varandas e pátios internos. Abra nos dias agradáveis e feche com segurança quando o tempo mudar.",
+    bullets: [
+      "Abertura suave com sistema de deslizamento seguro",
+      "Permite ventilação natural e conforto térmico",
+      "Acabamento arquitetônico discreto",
+    ],
+    label: "Cotar cobertura retrátil",
+    href: wa(
+      "Olá, Bruno! Gostaria de um orçamento para Cobertura Retrátil em Policarbonato.",
+    ),
+  },
+  {
+    title: "Toldo Retrátil",
+    image: null,
+    alt: "",
+    width: 900,
+    height: 675,
+    description:
+      "Praticidade e proteção solar para varandas, fachadas, áreas externas e comércios. Recolhe de forma compacta quando não está em uso, preservando a estética do imóvel.",
+    bullets: [
+      "Proteção eficiente contra sol forte e chuva leve",
+      "Recolhimento prático e estrutura resistente",
+      "Projeto sob medida para residências e lojas",
+    ],
+    label: "Cotar toldo retrátil",
+    href: wa("Olá, Bruno! Gostaria de um orçamento para Toldo Retrátil."),
+  },
+];
+---
+
+<section
+  id="solucoes"
+  aria-labelledby="solucoes-titulo"
+  class="border-y border-slate-200 bg-ice"
+>
+  <div
+    class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28"
+  >
+    <div class="max-w-2xl">
+      <h2
+        id="solucoes-titulo"
+        class="font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink text-balance sm:text-4xl lg:text-[2.6rem]"
+      >
+        Soluções projetadas para o seu espaço
+      </h2>
+      <p class="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-slate-deep sm:mt-5 sm:text-base">
+        Atendemos projetos residenciais e comerciais em Porto Alegre, Vale dos
+        Sinos, Serra Gaúcha e Vale do Paranhana com dimensionamento preciso e
+        acabamento limpo.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+      {
+        cards.map((card) => (
+          <article class="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow duration-300 hover:shadow-[0_30px_70px_-50px_rgba(15,23,42,0.4)]">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-ice">
+              {card.image ? (
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+              ) : (
+                <div class="flex h-full w-full flex-col items-center justify-center gap-3 border border-dashed border-[#cbd5e1] px-6 text-center">
+                  <svg
+                    viewBox="0 0 64 48"
+                    class="h-12 w-16 text-slate-deep/35"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 19 13 6h38l7 13" />
+                    <path d="M4 19h56" />
+                    <path d="M13 19v23M51 19v23" />
+                    <path d="M13 25h38" />
+                    <path d="M21 19v6M29 19v6M37 19v6M45 19v6" opacity="0.6" />
+                  </svg>
+                  <p class="text-[0.6rem] font-medium uppercase leading-relaxed tracking-[0.16em] text-slate-deep/60">
+                    Foto do Toldo Retrátil — Aguardando arquivo
+                  </p>
+                  {/*
+                    Quando o arquivo estiver em public/images/otimizadas/toldo-retratil.webp,
+                    substitua todo este bloco <div> pelo <img> abaixo:
+
+                    <img
+                      src="/images/otimizadas/toldo-retratil.webp"
+                      alt="Toldo retrátil sob medida instalado pela Fischer Coberturas"
+                      width="900"
+                      height="675"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  */}
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 class="font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-ink">
+                {card.title}
+              </h3>
+              <p class="mt-3 text-[0.88rem] leading-relaxed text-slate-deep">
+                {card.description}
+              </p>
+
+              <ul class="mt-5 space-y-2.5">
+                {card.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2.5 text-[0.8rem] leading-snug text-slate-deep">
+                    <svg
+                      viewBox="0 0 16 16"
+                      class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cta"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m3 8.5 3.1 3L13 4.8" />
+                    </svg>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-auto border-t border-line/80 pt-5">
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="whatsapp"
+                  class="group/link inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-cta transition-colors hover:text-cta-hover"
+                >
+                  {card.label}
+                  <span
+                    aria-hidden="true"
+                    class="transition-transform duration-200 group-hover/link:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

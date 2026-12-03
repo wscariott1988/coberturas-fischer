@@ -1,0 +1,124 @@
+---
+const stats = [
+  { valor: "6 anos", rotulo: "de experiência na área" },
+  { valor: "+ de 1.400", rotulo: "projetos entregues" },
+];
+
+const pilares = [
+  {
+    titulo: "Normas Técnicas e Segurança",
+    texto:
+      "Dimensionamento estrutural e inclinação correta para escoamento de água e resistência ao vento.",
+    icon: '<path d="M12 3 5 6v5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z" /><path d="m9 11.8 2.1 2.1 4-4.2" />',
+  },
+  {
+    titulo: "Materiais Atuais e Certificados",
+    texto:
+      "Chapas de policarbonato com proteção UV, perfis de acabamento e lonas de alta durabilidade.",
+    icon: '<path d="m12 3 8 4-8 4-8-4 8-4Z" /><path d="m4 11.5 8 4 8-4" /><path d="m4 16 8 4 8-4" />',
+  },
+  {
+    titulo: "Atendimento Direto e Sob Medida",
+    texto:
+      "Foco em projetos residenciais e comerciais com acompanhamento próximo do início à entrega.",
+    icon: '<path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" />',
+  },
+  {
+    titulo: "Preço Justo e Transparência",
+    texto:
+      "Orçamento claro, sem surpresas, equilibrando custo-benefício e longevidade da estrutura.",
+    icon: '<path d="M3 12V5.5A2.5 2.5 0 0 1 5.5 3H12l9 9-9 9-9-9Z" /><circle cx="7.5" cy="7.5" r="1.4" />',
+  },
+];
+---
+
+<section
+  id="diferenciais"
+  aria-labelledby="diferenciais-titulo"
+  class="border-y border-slate-200 bg-ice"
+>
+  <div
+    class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-28"
+  >
+    <div class="flex flex-col">
+      <p
+        class="inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.17em] text-slate-deep sm:text-[0.64rem]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-cta" aria-hidden="true"></span>
+        Segurança e acabamento
+      </p>
+
+      <h2
+        id="diferenciais-titulo"
+        class="mt-5 font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink text-balance sm:text-4xl lg:text-[2.6rem]"
+      >
+        Instalação segura, vedação bem feita e acabamento limpo
+      </h2>
+
+      <p
+        class="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-slate-deep sm:mt-5 sm:text-base"
+      >
+        Uma cobertura mal dimensionada gera vazamentos, barulho excessivo e riscos
+        com ventos fortes. Na Fischer Coberturas, cada projeto é executado com os
+        materiais mais atuais do mercado e com atenção às recomendações dos
+        fabricantes — com atendimento direto e preço justo.
+      </p>
+
+      <dl class="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4">
+        {
+          stats.map((stat) => (
+            <div class="rounded-xl border border-line bg-white px-4 py-5 sm:px-5 sm:py-6">
+              <dt class="sr-only">{stat.rotulo}</dt>
+              <dd>
+                <span class="block font-display text-[1.5rem] font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[1.8rem]">
+                  {stat.valor}
+                </span>
+                <span class="mt-2 block text-[0.72rem] leading-snug text-slate-deep sm:text-[0.8rem]">
+                  {stat.rotulo}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <ul class="space-y-3 sm:space-y-4">
+      {
+        pilares.map((pilar, i) => (
+          <li class="flex gap-4 rounded-xl border border-line bg-white p-5 sm:gap-5 sm:p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-ice text-cta sm:h-12 sm:w-12">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-5 w-5 sm:h-[1.4rem] sm:w-[1.4rem]"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={pilar.icon}
+              />
+            </span>
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="font-display text-[0.62rem] font-semibold tracking-[0.14em] text-slate-deep/55"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 class="font-display text-[0.98rem] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-[1.05rem]">
+                  {pilar.titulo}
+                </h3>
+              </div>
+              <p class="mt-1.5 text-[0.83rem] leading-relaxed text-slate-deep sm:text-[0.88rem]">
+                {pilar.texto}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

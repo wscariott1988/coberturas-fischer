@@ -1,0 +1,57 @@
+---
+const passos = [
+  {
+    numero: "01",
+    titulo: "Contato rápido pelo WhatsApp",
+    texto:
+      "Você envia fotos do local e as medidas aproximadas para entendermos a sua necessidade.",
+  },
+  {
+    numero: "02",
+    titulo: "Avaliação e projeto sob medida",
+    texto:
+      "Indicamos a melhor solução (cobertura fixa, retrátil ou toldo) dentro das normas técnicas e enviamos o orçamento.",
+  },
+  {
+    numero: "03",
+    titulo: "Fabricação e instalação limpa",
+    texto:
+      "Executamos a estrutura com materiais de primeira linha e acabamento cuidadoso no seu imóvel.",
+  },
+];
+---
+
+<section id="como-funciona" aria-labelledby="como-funciona-titulo" class="bg-white">
+  <div
+    class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28"
+  >
+    <div class="mx-auto max-w-2xl text-center">
+      <h2
+        id="como-funciona-titulo"
+        class="font-display text-[1.85rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink text-balance sm:text-4xl lg:text-[2.6rem]"
+      >
+        Do primeiro contato à instalação sem dor de cabeça
+      </h2>
+    </div>
+
+    <div class="mt-12 sm:mt-14 lg:mt-16">
+      <ol class="grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+        {
+          passos.map((passo) => (
+            <li class="relative flex flex-col items-start">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-white font-display text-[0.95rem] font-semibold tracking-[0.04em] text-cta shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+                {passo.numero}
+              </span>
+              <h3 class="mt-5 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink sm:text-xl">
+                {passo.titulo}
+              </h3>
+              <p class="mt-2.5 text-[0.88rem] leading-relaxed text-slate-deep sm:text-[0.92rem]">
+                {passo.texto}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

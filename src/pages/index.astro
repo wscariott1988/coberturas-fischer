@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Solucoes from "../components/Solucoes.astro";
+import Projetos from "../components/Projetos.astro";
+import Diferenciais from "../components/Diferenciais.astro";
+import ComoFunciona from "../components/ComoFunciona.astro";
+import FAQ from "../components/FAQ.astro";
+import CtaFinal from "../components/CtaFinal.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+
+const title =
+  "Fischer Coberturas | Coberturas em Policarbonato e Toldos em Porto Alegre";
+const description =
+  "Coberturas em policarbonato e toldos sob medida em Porto Alegre, Região Metropolitana, Vale dos Sinos, Serra Gaúcha e Vale do Paranhana. Instalação segura e acabamento impecável.";
+---
+
+<Layout title={title} description={description}>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/otimizadas/hero-cobertura-900.webp"
+    imagesrcset="/images/otimizadas/hero-cobertura-640.webp 640w, /images/otimizadas/hero-cobertura-900.webp 900w, /images/otimizadas/hero-cobertura.webp 1059w"
+    imagesizes="(min-width: 1024px) 38vw, 90vw"
+    fetchpriority="high"
+  />
+  <Header />
+  <main>
+    <Hero />
+    <Solucoes />
+    <Projetos />
+    <Diferenciais />
+    <ComoFunciona />
+    <FAQ />
+    <CtaFinal />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</Layout>
