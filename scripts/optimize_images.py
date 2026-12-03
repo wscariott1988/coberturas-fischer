@@ -45,11 +45,12 @@ def save(img: Image.Image, name: str, max_width: int) -> None:
     print(f"{name}: {img.width}x{img.height} ({out.stat().st_size / 1024:.0f} KB)")
 
 
-# hero-cobertura: 16:10, corta 8% da base, largura máx. 1400
-img = load("foto (7).jpeg")
+# hero-cobertura: nova foto real, remove 10% da borda direita (cortina
+# desfocada), ajusta para 4:3 e limita a largura em 1400
+img = load("cobertura.jpeg")
 w, h = img.size
-img = img.crop((0, 0, w, int(h * 0.92)))
-img = crop_ratio(img, 16 / 10)
+img = img.crop((0, 0, w - round(w * 0.10), h))
+img = crop_ratio(img, 4 / 3)
 
 # variantes responsivas para o LCP no mobile
 for variant_width, variant_name in (
@@ -94,3 +95,16 @@ img = load("foto (2).jpeg")
 w, h = img.size
 img = img.crop((0, 0, w - round(w * 0.04), h - round(h * 0.04)))
 save(img, "projeto-varanda.webp", 600)
+
+# projeto-residencial: antiga foto do hero, 4:3, largura máx. 900
+img = crop_ratio(load("foto (7).jpeg"), 4 / 3)
+save(img, "projeto-residencial.webp", 900)
+
+# toldo-retratil: 4:3 centralizado no toldo, corta o excesso de céu no topo
+# e de grama na base, largura máx. 900
+img = load("toldo retratil .jpeg")
+w, h = img.size
+target_h = round(w * 3 / 4)
+top = round(h * 0.145)
+img = img.crop((0, top, w, top + target_h))
+save(img, "toldo-retratil.webp", 900)

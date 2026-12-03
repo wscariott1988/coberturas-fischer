@@ -4,7 +4,7 @@ const wa = (mensagem: string) =>
 
 interface Card {
   title: string;
-  image: string | null;
+  image: string;
   alt: string;
   width: number;
   height: number;
@@ -53,8 +53,8 @@ const cards: Card[] = [
   },
   {
     title: "Toldo Retrátil",
-    image: null,
-    alt: "",
+    image: "/images/otimizadas/toldo-retratil.webp",
+    alt: "Toldo retrátil bege com visor transparente instalado pela Fischer Coberturas",
     width: 900,
     height: 675,
     description:
@@ -96,54 +96,16 @@ const cards: Card[] = [
       {
         cards.map((card) => (
           <article class="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow duration-300 hover:shadow-[0_30px_70px_-50px_rgba(15,23,42,0.4)]">
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-ice">
-              {card.image ? (
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  width={card.width}
-                  height={card.height}
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                />
-              ) : (
-                <div class="flex h-full w-full flex-col items-center justify-center gap-3 border border-dashed border-[#cbd5e1] px-6 text-center">
-                  <svg
-                    viewBox="0 0 64 48"
-                    class="h-12 w-16 text-slate-deep/35"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 19 13 6h38l7 13" />
-                    <path d="M4 19h56" />
-                    <path d="M13 19v23M51 19v23" />
-                    <path d="M13 25h38" />
-                    <path d="M21 19v6M29 19v6M37 19v6M45 19v6" opacity="0.6" />
-                  </svg>
-                  <p class="text-[0.6rem] font-medium uppercase leading-relaxed tracking-[0.16em] text-slate-deep/60">
-                    Foto do Toldo Retrátil — Aguardando arquivo
-                  </p>
-                  {/*
-                    Quando o arquivo estiver em public/images/otimizadas/toldo-retratil.webp,
-                    substitua todo este bloco <div> pelo <img> abaixo:
-
-                    <img
-                      src="/images/otimizadas/toldo-retratil.webp"
-                      alt="Toldo retrátil sob medida instalado pela Fischer Coberturas"
-                      width="900"
-                      height="675"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                    />
-                  */}
-                </div>
-              )}
+            <div class="relative overflow-hidden bg-ice">
+              <img
+                src={card.image}
+                alt={card.alt}
+                width={card.width}
+                height={card.height}
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              />
             </div>
 
             <div class="flex flex-1 flex-col p-6 sm:p-7">

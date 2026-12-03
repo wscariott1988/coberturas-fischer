@@ -55,15 +55,12 @@ rgba = np.dstack((foreground, np.uint8(np.round(alpha * 255))))
 logo = Image.fromarray(rgba, "RGBA")
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
-logo.save(OUTPUT / "logo-fischer.png", optimize=True)
-logo.save(OUTPUT / "logo-fischer.webp", "WEBP", lossless=True, method=6, quality=100)
 
 dark_mask = (alpha > 0.5) & (saturation < 34)
 light_rgb = rgb.copy()
 light_rgb[dark_mask] = 255
 light_rgba = np.dstack((np.uint8(light_rgb), np.uint8(np.round(alpha * 255))))
 light_logo = Image.fromarray(light_rgba, "RGBA")
-light_logo.save(OUTPUT / "logo-fischer-light.webp", "WEBP", lossless=True, method=6, quality=100)
 
 icon = logo.crop((0, 0, int(width * 0.46), int(height * 0.56)))
 icon_bbox = icon.getchannel("A").getbbox()
@@ -76,6 +73,23 @@ favicon.alpha_composite(icon, offset)
 favicon = favicon.resize((128, 128), Image.Resampling.LANCZOS)
 favicon.save(ROOT / "public" / "favicon.png", optimize=True)
 favicon.save(ROOT / "public" / "favicon.webp", "WEBP", lossless=True, method=6, quality=100)
+
+
+def trim_transparent(image: Image.Image, threshold: int = 8) -> Image.Image:
+    """Remove as bordas transparentes vazias ao redor da arte."""
+    alpha_mask = image.getchannel("A").point(
+        lambda value: 255 if value > threshold else 0
+    )
+    bbox = alpha_mask.getbbox()
+    return image.crop(bbox) if bbox else image
+
+
+logo = trim_transparent(logo)
+light_logo = trim_transparent(light_logo)
+
+logo.save(OUTPUT / "logo-fischer.png", optimize=True)
+logo.save(OUTPUT / "logo-fischer.webp", "WEBP", lossless=True, method=6, quality=100)
+light_logo.save(OUTPUT / "logo-fischer-light.webp", "WEBP", lossless=True, method=6, quality=100)
 
 print(f"logo: {logo.size}, crop: {(left, top, right, bottom)}")
 print(f"light: {light_logo.size}, favicon: {favicon.size}")
